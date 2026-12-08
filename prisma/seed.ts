@@ -1,4 +1,4 @@
-import { PrismaClient } from "../src/generated/prisma/client";
+import { PrismaClient } from "../src/lib/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { hashPassword } from "better-auth/crypto";
 import * as dotenv from "dotenv";
@@ -15,7 +15,9 @@ async function main() {
   const adminName = process.env.ADMIN_NAME || "Super Admin";
 
   if (!adminEmail || !adminPassword) {
-    throw new Error("❌ Les variables ADMIN_EMAIL et ADMIN_PASSWORD doivent être définies dans le .env");
+    throw new Error(
+      "❌ Les variables ADMIN_EMAIL et ADMIN_PASSWORD doivent être définies dans le .env",
+    );
   }
 
   const existingAdmin = await prisma.user.findUnique({
