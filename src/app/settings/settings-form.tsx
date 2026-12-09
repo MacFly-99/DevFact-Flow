@@ -29,12 +29,10 @@ export function SettingsForm({ user }: { user: UserData }) {
     startTransition(async () => {
       try {
         await updateCompanySettings(formData);
-
         toast.success("Paramètres enregistrés !", {
           description:
             "Vos informations d'entreprise ont bien été mises à jour.",
         });
-
         router.push("/dashboard");
         router.refresh();
       } catch {

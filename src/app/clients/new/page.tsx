@@ -1,0 +1,27 @@
+import { ClientForm } from "./client-form";
+import Link from "next/link";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Créer un Client",
+  robots: { index: false, follow: false },
+};
+
+export default function NewClientPage() {
+  return (
+    <div className="p-4 md:p-8 max-w-3xl mx-auto w-full">
+      <Link
+        href="/clients"
+        className="text-brand-accent hover:underline mb-6 inline-block text-sm"
+      >
+        ← Retour aux clients
+      </Link>
+
+      <h1 className="text-3xl font-bold mb-8">Créer un nouveau client</h1>
+
+      <div className="bg-white/5 border border-white/10 rounded-xl p-6 md:p-8">
+        <ClientForm />
+      </div>
+    </div>
+  );
+}

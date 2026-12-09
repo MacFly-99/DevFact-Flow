@@ -3,7 +3,14 @@
 import { useState } from "react";
 import { updateProfile } from "./actions";
 import { toast } from "sonner";
-import { User as UserIcon, Building2, Phone, Pencil, X } from "lucide-react";
+import {
+  User as UserIcon,
+  Building2,
+  Phone,
+  Pencil,
+  X,
+  Loader2,
+} from "lucide-react";
 
 type UserData = {
   name: string | null;
@@ -14,8 +21,10 @@ type UserData = {
 
 export function PersonalInfo({ user }: { user: UserData }) {
   const [isEditing, setIsEditing] = useState(false);
+  const [isPending, setIsPending] = useState(false);
 
   async function handleSubmit(formData: FormData) {
+    setIsPending(true);
     try {
       await updateProfile(formData);
       toast.success("Profil mis à jour !", {
@@ -26,6 +35,8 @@ export function PersonalInfo({ user }: { user: UserData }) {
       toast.error("Erreur", {
         description: "Impossible de mettre à jour le profil.",
       });
+    } finally {
+      setIsPending(false);
     }
   }
 
@@ -47,7 +58,8 @@ export function PersonalInfo({ user }: { user: UserData }) {
         ) : (
           <button
             onClick={() => setIsEditing(false)}
-            className="flex items-center gap-1.5 text-sm text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 px-3 py-1.5 rounded-md transition-colors cursor-pointer"
+            disabled={isPending}
+            className="flex items-center gap-1.5 text-sm text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 px-3 py-1.5 rounded-md transition-colors cursor-pointer disabled:opacity-50"
           >
             <X className="h-4 w-4" /> Annuler
           </button>
@@ -101,7 +113,6 @@ export function PersonalInfo({ user }: { user: UserData }) {
               className="w-full bg-black/50 border border-white/20 rounded-md p-3 text-white focus:outline-none focus:border-brand-accent"
             />
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium mb-1">
@@ -128,13 +139,19 @@ export function PersonalInfo({ user }: { user: UserData }) {
               />
             </div>
           </div>
-
           <div className="pt-4">
             <button
               type="submit"
-              className="w-full bg-brand-accent text-brand-night px-6 py-3 rounded-md font-bold hover:bg-brand-accent/90 transition-colors cursor-pointer"
+              disabled={isPending}
+              className="w-full bg-brand-accent text-brand-night px-6 py-3 rounded-md font-bold hover:bg-brand-accent/90 transition-colors cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
             >
-              Enregistrer les modifications
+              {isPending ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" /> Enregistrement...
+                </>
+              ) : (
+                "Enregistrer les modifications"
+              )}
             </button>
           </div>
         </form>
