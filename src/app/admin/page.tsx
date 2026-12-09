@@ -3,8 +3,8 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Shield, Users, FileText, Briefcase, Euro } from "lucide-react";
-import { UserRow } from "./user-row";
 import { Metadata } from "next";
+import { UserModal } from "./[id]/user-modal";
 
 export const metadata: Metadata = {
   title: "Panneau Super Admin",
@@ -47,7 +47,8 @@ export default async function AdminPage() {
         <h1 className="text-3xl font-bold">Panneau Super Admin</h1>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      {/* Cartes de statistiques globales */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
         <div className="bg-white/5 border border-white/10 p-6 rounded-xl flex items-center gap-4">
           <Users className="h-8 w-8 text-brand-accent" />
           <div>
@@ -88,33 +89,19 @@ export default async function AdminPage() {
         </div>
       </div>
 
-      <div className="bg-white/5 border border-white/10 rounded-xl overflow-hidden">
-        <div className="p-4 border-b border-white/10 bg-black/20">
-          <h2 className="font-bold text-lg">Tous les utilisateurs</h2>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-white/10 text-sm text-text-muted">
-                <th className="p-4 font-medium">Nom / Email</th>
-                <th className="p-4 font-medium text-center">Clients</th>
-                <th className="p-4 font-medium text-center">Devis</th>
-                <th className="p-4 font-medium">Rôle</th>
-                <th className="p-4 font-medium text-right">Inscrit le</th>
-                <th className="p-4 font-medium text-center">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {users.map((user) => (
-                <UserRow
-                  key={user.id}
-                  user={user}
-                  isCurrentUser={session?.user?.id === user.id}
-                />
-              ))}
-            </tbody>
-          </table>
-        </div>
+      {/* Liste des utilisateurs (Cartes au lieu du tableau) */}
+      <div className="mb-4">
+        <h2 className="font-bold text-xl mb-4">Tous les utilisateurs</h2>
+      </div>
+
+      <div className="grid gap-4">
+        {users.map((user) => (
+          <UserModal
+            key={user.id}
+            user={user}
+            isCurrentUser={session?.user?.id === user.id}
+          />
+        ))}
       </div>
     </div>
   );
