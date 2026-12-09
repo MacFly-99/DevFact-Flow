@@ -50,3 +50,32 @@ export const ExpenseSchema = z.object({
   date: z.string().datetime().or(z.string().date()), // Accepte le format ISO ou YYYY-MM-DD
   quote_id: z.string().uuid().optional().nullable(),
 });
+
+// --- BONS DE COMMANDE ---
+const PurchaseOrderItemSchema = z.object({
+  description: z.string().min(1, "La description est requise").max(255),
+  quantity: z.number().min(1, "La quantité doit être d'au moins 1"),
+  unitPrice: z.number().min(0, "Le prix ne peut pas être négatif"),
+});
+
+export const CreatePurchaseOrderSchema = z.object({
+  clientId: IdSchema,
+  taxRate: z.number().min(0).max(100),
+  items: z.array(PurchaseOrderItemSchema).min(1, "Il faut au moins une ligne d'article"),
+});
+
+export const PurchaseOrderStatusSchema = z.enum(["DRAFT", "SENT", "CONFIRMED", "CANCELLED"]);
+
+// --- BONS DE LIVRAISON ---
+const DeliveryNoteItemSchema = z.object({
+  description: z.string().min(1, "La description est requise").max(255),
+  quantity: z.number().min(1, "La quantité doit être d'au moins 1"),
+});
+
+export const CreateDeliveryNoteSchema = z.object({
+  clientId: IdSchema,
+  purchaseOrderId: z.string().uuid().optional().nullable(),
+  items: z.array(DeliveryNoteItemSchema).min(1, "Il faut au moins une ligne d'article"),
+});
+
+export const DeliveryNoteStatusSchema = z.enum(["DRAFT", "DELIVERED"]);

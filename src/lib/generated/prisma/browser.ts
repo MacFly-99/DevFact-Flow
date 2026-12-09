@@ -68,6 +68,26 @@ export type InvoiceItem = Prisma.InvoiceItemModel
  */
 export type Expense = Prisma.ExpenseModel
 /**
+ * Model PurchaseOrder
+ * 
+ */
+export type PurchaseOrder = Prisma.PurchaseOrderModel
+/**
+ * Model PurchaseOrderItem
+ * 
+ */
+export type PurchaseOrderItem = Prisma.PurchaseOrderItemModel
+/**
+ * Model DeliveryNote
+ * 
+ */
+export type DeliveryNote = Prisma.DeliveryNoteModel
+/**
+ * Model DeliveryNoteItem
+ * 
+ */
+export type DeliveryNoteItem = Prisma.DeliveryNoteItemModel
+/**
  * Model RateLimit
  * 
  */

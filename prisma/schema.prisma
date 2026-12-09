@@ -30,10 +30,12 @@ model User {
   updatedAt     DateTime @updatedAt
 
   // Relations avec les données métier
-  clients       Client[]
-  quotes        Quote[]
-  invoices      Invoice[]
-  expenses      Expense[]
+  clients        Client[]
+  quotes         Quote[]
+  invoices       Invoice[]
+  expenses       Expense[]
+  purchaseOrders PurchaseOrder[]
+  deliveryNotes  DeliveryNote[]
 
   // Relations Better Auth
   sessions Session[]
@@ -104,8 +106,11 @@ model Client {
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  quotes   Quote[]
-  invoices Invoice[]
+  quotes         Quote[]
+  invoices       Invoice[]
+  purchaseOrders PurchaseOrder[]
+  deliveryNotes  DeliveryNote[]
+
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -218,6 +223,77 @@ enum InvoiceStatus {
   SENT
   PAID
   OVERDUE
+}
+
+// --- BONS DE COMMANDE ---
+model PurchaseOrder {
+  id          String   @id @default(uuid())
+  number      String   @unique
+  status      String   @default("DRAFT") // DRAFT, SENT, CONFIRMED, CANCELLED
+  total       Float    @default(0)
+  taxRate     Float    @default(20.0)
+  taxAmount   Float    @default(0.0)
+  totalTTC    Float    @default(0.0)
+  
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  clientId    String
+  client      Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  items       PurchaseOrderItem[]
+  deliveryNotes DeliveryNote[] // Un BC peut générer plusieurs BL
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@index([clientId])
+}
+
+model PurchaseOrderItem {
+  id          String @id @default(uuid())
+  description String
+  quantity    Int    @default(1)
+  unitPrice   Float
+
+  purchaseOrderId String
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+}
+
+// --- BONS DE LIVRAISON ---
+model DeliveryNote {
+  id          String   @id @default(uuid())
+  number      String   @unique
+  status      String   @default("DRAFT") // DRAFT, DELIVERED
+  date        DateTime @default(now())
+  
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  clientId    String
+  client      Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  // Optionnel : Lien vers le BC d'origine
+  purchaseOrderId String?
+  purchaseOrder   PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id], onDelete: SetNull)
+
+  items       DeliveryNoteItem[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@index([clientId])
+}
+
+model DeliveryNoteItem {
+  id          String @id @default(uuid())
+  description String
+  quantity    Int    @default(1)
+
+  deliveryNoteId String
+  deliveryNote   DeliveryNote @relation(fields: [deliveryNoteId], references: [id], onDelete: Cascade)
 }
 
 // --- MODÈLE REQUIS PAR BETTER AUTH POUR LE RATE LIMITING ---

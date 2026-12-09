@@ -9,7 +9,7 @@ import { z } from "zod";
 
 const PdfParamsSchema = z.object({
   id: z.string().uuid("L'ID du document est invalide."),
-  type: z.enum(["quote", "invoice"]),
+  type: z.enum(["quote", "invoice", "purchase_order", "delivery_note"]),
   variant: z.enum(["client", "internal"]).default("client"),
 });
 
@@ -36,7 +36,6 @@ export async function GET(req: NextRequest) {
     const user = await prisma.user.findUnique({
       where: { id: session.user.id },
     });
-
     if (!user)
       return new NextResponse("Utilisateur introuvable", { status: 404 });
 
@@ -50,7 +49,11 @@ export async function GET(req: NextRequest) {
     };
 
     let documentData;
-    let docTypeLabel: "DEVIS" | "FACTURE" = "DEVIS";
+    let docTypeLabel:
+      | "DEVIS"
+      | "FACTURE"
+      | "BON DE COMMANDE"
+      | "BON DE LIVRAISON" = "DEVIS";
     let fileName = "";
     let rawExpenses: Awaited<ReturnType<typeof prisma.expense.findMany>> = [];
 
@@ -80,7 +83,7 @@ export async function GET(req: NextRequest) {
       };
       docTypeLabel = "DEVIS";
       fileName = `Devis-${quote.number}${variant === "internal" ? "-INTERNE" : ""}.pdf`;
-    } else {
+    } else if (type === "invoice") {
       const invoice = await prisma.invoice.findFirst({
         where: { id, userId: session.user.id },
         include: { client: true, items: true, quote: true },
@@ -111,6 +114,46 @@ export async function GET(req: NextRequest) {
       };
       docTypeLabel = "FACTURE";
       fileName = `Facture-${invoice.number}${variant === "internal" ? "-INTERNE" : ""}.pdf`;
+    } else if (type === "purchase_order") {
+      const order = await prisma.purchaseOrder.findFirst({
+        where: { id, userId: session.user.id },
+        include: { client: true, items: true },
+      });
+      if (!order)
+        return new NextResponse("Bon de commande introuvable", { status: 404 });
+
+      documentData = {
+        number: order.number,
+        date: new Date(order.createdAt).toLocaleDateString("fr-FR"),
+        status: order.status,
+        client: order.client,
+        items: order.items,
+        total: order.total,
+        taxRate: order.taxRate,
+        taxAmount: order.taxAmount,
+        totalTTC: order.totalTTC,
+      };
+      docTypeLabel = "BON DE COMMANDE";
+      fileName = `BC-${order.number}.pdf`;
+    } else {
+      const note = await prisma.deliveryNote.findFirst({
+        where: { id, userId: session.user.id },
+        include: { client: true, items: true },
+      });
+      if (!note)
+        return new NextResponse("Bon de livraison introuvable", {
+          status: 404,
+        });
+
+      documentData = {
+        number: note.number,
+        date: new Date(note.date).toLocaleDateString("fr-FR"),
+        status: note.status,
+        client: note.client,
+        items: note.items,
+      };
+      docTypeLabel = "BON DE LIVRAISON";
+      fileName = `BL-${note.number}.pdf`;
     }
 
     const expenses = rawExpenses.map((exp) => ({
