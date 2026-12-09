@@ -39,6 +39,22 @@ export function StatusDropdown({
     }
   };
 
+  // Traduction des statuts
+  const getStatusLabel = (status: QuoteStatus) => {
+    switch (status) {
+      case "DRAFT":
+        return "Brouillon";
+      case "SENT":
+        return "Envoyé";
+      case "ACCEPTED":
+        return "Accepté";
+      case "REJECTED":
+        return "Refusé";
+      default:
+        return status;
+    }
+  };
+
   const handleStatusChange = (newStatus: QuoteStatus) => {
     if (isLocked) return;
     setOpen(false);
@@ -46,7 +62,7 @@ export function StatusDropdown({
       try {
         await updateQuoteStatus(quoteId, newStatus);
         toast.success("Statut mis à jour", {
-          description: `Le devis est maintenant au statut ${newStatus}.`,
+          description: `Le devis est maintenant au statut ${getStatusLabel(newStatus)}.`,
         });
       } catch (error: unknown) {
         toast.error("Erreur", {
@@ -67,7 +83,7 @@ export function StatusDropdown({
           getStatusColor(currentStatus),
         )}
       >
-        <Lock className="h-3 w-3" /> {currentStatus}
+        <Lock className="h-3 w-3" /> {getStatusLabel(currentStatus)}
       </div>
     );
   }
@@ -86,7 +102,7 @@ export function StatusDropdown({
           />
         }
       >
-        {currentStatus}
+        {getStatusLabel(currentStatus)}
         <ChevronDown className="h-4 w-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent
@@ -104,7 +120,7 @@ export function StatusDropdown({
                 : "text-text-muted hover:text-white",
             )}
           >
-            {status}
+            {getStatusLabel(status)}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
