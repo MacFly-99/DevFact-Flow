@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { FileText, Trash2, Eye } from "lucide-react";
 import { deleteDeliveryNote } from "../actions";
 import { DeliveryNoteStatusDropdown } from "./status-dropdown";
+import { SendDocumentButton } from "@/components/documents/send-document-button";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -39,8 +40,11 @@ export function DeliveryNoteModal({ note }: { note: NoteWithClient }) {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
-  // Un BL livré est verrouillé
   const isLocked = note.status === "DELIVERED";
+
+  // Textes pré-remplis pour l'email
+  const mailSubject = `Votre bon de livraison #${note.number}`;
+  const mailBody = `Bonjour ${note.client.name},\n\nVeuillez trouver ci-joint votre bon de livraison #${note.number}.\n\nN'hésitez pas à nous contacter si vous avez la moindre question.\n\nCordialement,`;
 
   const handleDelete = () => {
     startTransition(async () => {
@@ -137,12 +141,12 @@ export function DeliveryNoteModal({ note }: { note: NoteWithClient }) {
             ))}
           </div>
 
-          <div className="flex justify-between items-center pt-4 border-t border-white/10">
+          <div className="flex flex-col md:flex-row justify-between items-end md:items-center pt-4 border-t border-white/10 gap-4">
             <div className="text-lg font-bold text-text-muted">
               Statut : {note.status === "DELIVERED" ? "Livré" : "En attente"}
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-2 justify-end">
               <a
                 href={`/api/pdf?id=${note.id}&type=delivery_note`}
                 target="_blank"
@@ -150,6 +154,11 @@ export function DeliveryNoteModal({ note }: { note: NoteWithClient }) {
               >
                 <Eye className="h-4 w-4" /> PDF
               </a>
+              <SendDocumentButton
+                email={note.client.email}
+                subject={mailSubject}
+                body={mailBody}
+              />
 
               {!isLocked && (
                 <AlertDialog>

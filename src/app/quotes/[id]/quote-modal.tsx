@@ -61,7 +61,7 @@ type QuoteWithRelations = {
     unitPrice: number;
   }[];
   invoice: { id: string; number: string } | null;
-  expenses: Expense[]; // <-- Ajout du type Expense[]
+  expenses: Expense[];
 };
 
 export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
@@ -71,13 +71,16 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
 
   const isAccepted = quote.status === "ACCEPTED";
 
-  // Calculs pour la rentabilité
   const totalExpenses = quote.expenses.reduce(
     (acc, exp) => acc + exp.montant,
     0,
   );
   const netProfit = quote.totalTTC - totalExpenses;
   const isProfitable = netProfit > 0;
+
+  // Textes pré-remplis pour l'email
+  const mailSubject = `Votre devis #${quote.number}`;
+  const mailBody = `Bonjour ${quote.client.name},\n\nVeuillez trouver ci-joint votre devis #${quote.number}.\n\nN'hésitez pas à nous contacter si vous avez la moindre question.\n\nCordialement,`;
 
   const handleConvert = () => {
     startTransition(async () => {
@@ -142,7 +145,6 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
         </div>
       </div>
 
-      {/* MODALE */}
       <DialogContent className="bg-brand-night border-white/10 text-white sm:max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader className="flex flex-row items-center justify-between pb-2 border-b border-white/10 pr-8">
           <DialogTitle className="text-2xl flex items-center gap-3">
@@ -152,7 +154,6 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
         </DialogHeader>
 
         <div className="space-y-6 mt-4">
-          {/* Infos Client & Date */}
           <div className="grid grid-cols-2 gap-4">
             <div>
               <p className="text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">
@@ -173,7 +174,6 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
             </div>
           </div>
 
-          {/* Lignes du devis */}
           <div className="w-full">
             <div className="grid grid-cols-12 gap-4 border-b border-white/10 pb-2 mb-2 text-xs font-semibold text-text-muted uppercase tracking-wider">
               <div className="col-span-6">Description</div>
@@ -202,7 +202,6 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
             ))}
           </div>
 
-          {/* Totaux et Boutons d'action */}
           <div className="flex flex-col md:flex-row justify-between items-end md:items-center pt-4 border-t border-white/10 gap-4">
             <div className="w-full md:w-1/2 flex flex-col gap-1 text-sm">
               <div className="flex justify-between text-text-muted">
@@ -246,7 +245,11 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
                   </button>
                 ))}
               <PdfDownloadButton id={quote.id} type="quote" />
-              <SendDocumentButton id={quote.id} type="quote" />
+              <SendDocumentButton
+                email={quote.client.email}
+                subject={mailSubject}
+                body={mailBody}
+              />
 
               {!isAccepted && (
                 <AlertDialog>
@@ -286,7 +289,6 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
             </div>
           </div>
 
-          {/* SECTION DEPENSES (Intégrée) */}
           <div className="bg-black/20 border border-white/5 rounded-xl p-4 md:p-6 mt-6">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
               <h3 className="text-lg font-bold text-white flex items-center gap-2">

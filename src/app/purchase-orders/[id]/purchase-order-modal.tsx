@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { FileText, Trash2, Eye } from "lucide-react";
 import { deletePurchaseOrder } from "../actions";
 import { PurchaseOrderStatusDropdown } from "./status-dropdown";
+import { SendDocumentButton } from "@/components/documents/send-document-button";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -46,6 +47,10 @@ export function PurchaseOrderModal({ order }: { order: OrderWithClient }) {
   const router = useRouter();
 
   const isLocked = order.status === "CONFIRMED";
+
+  // Textes pré-remplis pour l'email
+  const mailSubject = `Votre bon de commande #${order.number}`;
+  const mailBody = `Bonjour ${order.client.name},\n\nVeuillez trouver ci-joint votre bon de commande #${order.number}.\n\nN'hésitez pas à nous contacter si vous avez la moindre question.\n\nCordialement,`;
 
   const handleDelete = () => {
     startTransition(async () => {
@@ -151,7 +156,7 @@ export function PurchaseOrderModal({ order }: { order: OrderWithClient }) {
             ))}
           </div>
 
-          <div className="flex justify-between items-center pt-4 border-t border-white/10">
+          <div className="flex flex-col md:flex-row justify-between items-end md:items-center pt-4 border-t border-white/10 gap-4">
             <div className="text-2xl font-bold">
               Total TTC :{" "}
               <span className="text-brand-accent">
@@ -159,7 +164,7 @@ export function PurchaseOrderModal({ order }: { order: OrderWithClient }) {
               </span>
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-2 justify-end">
               <a
                 href={`/api/pdf?id=${order.id}&type=purchase_order`}
                 target="_blank"
@@ -167,8 +172,12 @@ export function PurchaseOrderModal({ order }: { order: OrderWithClient }) {
               >
                 <Eye className="h-4 w-4" /> PDF
               </a>
+              <SendDocumentButton
+                email={order.client.email}
+                subject={mailSubject}
+                body={mailBody}
+              />
 
-              {/* Le bouton supprimer n'apparaît QUE si ce n'est pas CONFIRMED */}
               {!isLocked && (
                 <AlertDialog>
                   <AlertDialogTrigger

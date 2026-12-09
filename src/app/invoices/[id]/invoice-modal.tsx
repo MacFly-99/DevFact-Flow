@@ -58,6 +58,10 @@ export function InvoiceModal({ invoice }: { invoice: InvoiceWithRelations }) {
 
   const isLocked = invoice.status === "PAID";
 
+  // Textes pré-remplis pour l'email
+  const mailSubject = `Votre facture #${invoice.number}`;
+  const mailBody = `Bonjour ${invoice.client.name},\n\nVeuillez trouver ci-joint votre facture #${invoice.number}.\n\nN'hésitez pas à nous contacter si vous avez la moindre question.\n\nCordialement,`;
+
   const handleDelete = () => {
     startTransition(async () => {
       try {
@@ -183,7 +187,11 @@ export function InvoiceModal({ invoice }: { invoice: InvoiceWithRelations }) {
 
             <div className="flex flex-wrap gap-2 justify-end">
               <PdfDownloadButton id={invoice.id} type="invoice" />
-              <SendDocumentButton id={invoice.id} type="invoice" />
+              <SendDocumentButton
+                email={invoice.client.email}
+                subject={mailSubject}
+                body={mailBody}
+              />
 
               {!isLocked && (
                 <AlertDialog>
