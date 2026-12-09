@@ -227,6 +227,34 @@ async function DashboardChartsAndQuotes({ userId }: { userId: string }) {
   );
 }
 
+function DashboardStatsSkeleton() {
+  return (
+    <div
+      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10"
+      aria-hidden="true"
+    >
+      {Array.from({ length: 4 }).map((_, i) => (
+        <div
+          key={i}
+          className="h-44.5 bg-white/5 border border-white/10 animate-pulse rounded-xl"
+        />
+      ))}
+    </div>
+  );
+}
+
+function DashboardChartsSkeleton() {
+  return (
+    <div
+      className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10"
+      aria-hidden="true"
+    >
+      <div className="lg:col-span-2 h-100.5 bg-white/5 border border-white/10 animate-pulse rounded-xl" />
+      <div className="h-119.5 bg-white/5 border border-white/10 animate-pulse rounded-xl" />
+    </div>
+  );
+}
+
 export default async function DashboardPage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user?.id) redirect("/");
@@ -243,19 +271,11 @@ export default async function DashboardPage() {
         </p>
       </div>
 
-      <Suspense
-        fallback={
-          <div className="h-40 bg-white/5 animate-pulse rounded-xl mb-10"></div>
-        }
-      >
+      <Suspense fallback={<DashboardStatsSkeleton />}>
         <DashboardStats userId={session.user.id} />
       </Suspense>
 
-      <Suspense
-        fallback={
-          <div className="h-80 bg-white/5 animate-pulse rounded-xl"></div>
-        }
-      >
+      <Suspense fallback={<DashboardChartsSkeleton />}>
         <DashboardChartsAndQuotes userId={session.user.id} />
       </Suspense>
     </div>
