@@ -5,7 +5,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Mentions Légales",
   description:
-    "Mentions légales, informations sur l'éditeur et politique de propriété intellectuelle de DevFact Flow.",
+    "Mentions légales de DevFact Flow. Informations sur l'éditeur, l'hébergement et la propriété intellectuelle.",
   robots: { index: true, follow: true },
 };
 
@@ -21,42 +21,80 @@ export default function LegalPage() {
 
       <h1 className="text-3xl font-bold mb-8">Mentions légales</h1>
 
-      <div className="space-y-6 text-text-muted leading-relaxed">
+      <div className="space-y-8 text-text-muted leading-relaxed">
         <section>
-          <h2 className="text-xl font-bold text-white mb-3">Éditeur du site</h2>
-          <p>DevFact Flow</p>
-          <p>Contact : admin@devfact-flow.com</p>
+          <h2 className="text-xl font-bold text-white mb-3">
+            1. Éditeur du site
+          </h2>
+          <p>
+            Le site <strong>DevFact Flow</strong> est édité par :
+          </p>
+          <ul className="list-disc pl-5 mt-2 space-y-1">
+            <li>Nom / Raison sociale : [Ton Nom ou Ta Société]</li>
+            <li>Statut juridique : [Auto-entrepreneur / SASU / SAS]</li>
+            <li>Siège social : [Ton Adresse]</li>
+            <li>SIRET : [Ton Numéro SIRET]</li>
+            <li>Numéro de TVA Intracommunautaire : [Ton Numéro de TVA]</li>
+            <li>Directeur de la publication : [Ton Nom]</li>
+            <li>Contact Email : admin@devfact-flow.com</li>
+          </ul>
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-white mb-3">Hébergement</h2>
-          <p>Vercel Inc.</p>
-          <p>440 N Barranca Ave #4133</p>
-          <p>Covina, CA 91723 - États-Unis</p>
+          <h2 className="text-xl font-bold text-white mb-3">2. Hébergement</h2>
+          <p>Le site est hébergé par :</p>
+          <ul className="list-disc pl-5 mt-2 space-y-1">
+            <li>
+              <strong>Vercel Inc.</strong>
+            </li>
+            <li>440 N Barranca Ave #4133, Covina, CA 91723 - États-Unis</li>
+            <li>Site web : https://vercel.com</li>
+          </ul>
         </section>
 
         <section>
           <h2 className="text-xl font-bold text-white mb-3">
-            Propriété intellectuelle
+            3. Sous-traitants techniques
           </h2>
           <p>
-            L&apos;ensemble du contenu de ce site (textes, images, logos, code)
-            est la propriété exclusive de DevFact Flow. Toute reproduction est
-            interdite sans autorisation préalable.
+            Dans le cadre de son activité, DevFact Flow fait appel aux
+            sous-traitants suivants :
+          </p>
+          <ul className="list-disc pl-5 mt-2 space-y-1">
+            <li>
+              <strong>Neon Inc.</strong> (Hébergement de la base de données -
+              PostgreSQL)
+            </li>
+            <li>
+              <strong>Upstash Inc.</strong> (Sécurité et Rate Limiting - Redis)
+            </li>
+            <li>
+              <strong>Resend</strong> (Envoi d&apos;emails transactionnels)
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-white mb-3">
+            4. Propriété intellectuelle
+          </h2>
+          <p>
+            L&apos;ensemble du contenu de ce site (textes, images, logos, code,
+            architecture) est la propriété exclusive de DevFact Flow. Toute
+            reproduction, représentation, modification ou adaptation, totale ou
+            partielle, est strictement interdite sans autorisation écrite
+            préalable.
           </p>
         </section>
 
         <section>
           <h2 className="text-xl font-bold text-white mb-3">
-            Données personnelles
+            5. Médiation et litiges
           </h2>
           <p>
-            Les données collectées (nom, email, informations d&apos;entreprise)
-            sont utilisées uniquement pour le fonctionnement du service de
-            facturation et ne sont en aucun cas transmises à des tiers.
-            Conformément au RGPD, vous pouvez demander la suppression de vos
-            données à tout moment en contactant{" "}
-            <strong>admin@devfact-flow.com</strong>.
+            En cas de litige, une solution amiable sera recherchée avant toute
+            action judiciaire. Le droit applicable est le droit français. Les
+            tribunaux français seront seuls compétents.
           </p>
         </section>
       </div>
