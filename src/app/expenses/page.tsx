@@ -3,9 +3,9 @@ import { Wallet, TrendingDown, Receipt, Activity } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { ExpensesTable } from "@/components/expenses-table";
 import { AddExpenseButton } from "@/components/add-expense-button";
 import { ExpensesChart } from "@/components/expenses-chart-wrapper";
+import { ExpenseModal } from "./[id]/expense-modal";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -33,6 +33,7 @@ export default async function ExpensesPage() {
     quotes.map((q) => [
       q.id,
       {
+        id: q.id,
         number: q.number,
         clientName: q.client.companyName || q.client.name,
         status: q.status,
@@ -121,11 +122,27 @@ export default async function ExpensesPage() {
         <ExpensesChart data={monthlyData} />
       </div>
 
-      <div className="bg-white/5 border border-white/10 rounded-xl p-6">
+      <div>
         <h2 className="text-xl font-bold mb-6 text-white">
           Toutes les transactions
         </h2>
-        <ExpensesTable transactions={transactions} quoteMap={quoteMap} />
+        {transactions.length === 0 ? (
+          <div className="text-center py-16 bg-white/5 rounded-xl border border-white/10">
+            <p className="text-text-muted text-lg">
+              Aucune dépense enregistrée.
+            </p>
+          </div>
+        ) : (
+          <div className="grid gap-4">
+            {transactions.map((tx) => (
+              <ExpenseModal
+                key={tx.id}
+                expense={tx}
+                linkedQuote={tx.quoteId ? quoteMap.get(tx.quoteId) : null}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

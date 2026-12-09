@@ -3,12 +3,22 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { FileText, Trash2, FileCheck, Loader2 } from "lucide-react";
+import {
+  FileText,
+  Trash2,
+  FileCheck,
+  Loader2,
+  Wallet,
+  TrendingUp,
+  AlertCircle,
+  Lock,
+} from "lucide-react";
 import { deleteQuote, convertToInvoice } from "../actions";
 import { StatusDropdown } from "./status-dropdown";
 import { PdfDownloadButton } from "@/components/pdf-download-button";
 import { SendDocumentButton } from "@/components/send-document-button";
-import { QuoteStatus } from "@/lib/generated/prisma/client";
+import { AddExpenseButton } from "@/components/add-expense-button";
+import { QuoteStatus, Expense } from "@/lib/generated/prisma/client";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -51,6 +61,7 @@ type QuoteWithRelations = {
     unitPrice: number;
   }[];
   invoice: { id: string; number: string } | null;
+  expenses: Expense[]; // <-- Ajout du type Expense[]
 };
 
 export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
@@ -59,6 +70,14 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
   const router = useRouter();
 
   const isAccepted = quote.status === "ACCEPTED";
+
+  // Calculs pour la rentabilité
+  const totalExpenses = quote.expenses.reduce(
+    (acc, exp) => acc + exp.montant,
+    0,
+  );
+  const netProfit = quote.totalTTC - totalExpenses;
+  const isProfitable = netProfit > 0;
 
   const handleConvert = () => {
     startTransition(async () => {
@@ -119,15 +138,12 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
 
         <div className="p-4 pt-0 md:pt-4 w-full md:w-auto flex md:block justify-between items-center border-t border-white/10 md:border-transparent">
           <p className="font-bold text-lg">{quote.totalTTC.toFixed(2)} €</p>
-          <StatusDropdown
-            quoteId={quote.id}
-            currentStatus={quote.status}
-          />{" "}
-          {/* <-- Plus de "as any" ici */}
+          <StatusDropdown quoteId={quote.id} currentStatus={quote.status} />
         </div>
       </div>
 
-      <DialogContent className="bg-brand-night border-white/10 text-white sm:max-w-2xl">
+      {/* MODALE */}
+      <DialogContent className="bg-brand-night border-white/10 text-white sm:max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader className="flex flex-row items-center justify-between pb-2 border-b border-white/10 pr-8">
           <DialogTitle className="text-2xl flex items-center gap-3">
             <FileText className="h-6 w-6 text-brand-accent" />
@@ -136,6 +152,7 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
         </DialogHeader>
 
         <div className="space-y-6 mt-4">
+          {/* Infos Client & Date */}
           <div className="grid grid-cols-2 gap-4">
             <div>
               <p className="text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">
@@ -156,6 +173,7 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
             </div>
           </div>
 
+          {/* Lignes du devis */}
           <div className="w-full">
             <div className="grid grid-cols-12 gap-4 border-b border-white/10 pb-2 mb-2 text-xs font-semibold text-text-muted uppercase tracking-wider">
               <div className="col-span-6">Description</div>
@@ -184,6 +202,7 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
             ))}
           </div>
 
+          {/* Totaux et Boutons d'action */}
           <div className="flex flex-col md:flex-row justify-between items-end md:items-center pt-4 border-t border-white/10 gap-4">
             <div className="w-full md:w-1/2 flex flex-col gap-1 text-sm">
               <div className="flex justify-between text-text-muted">
@@ -209,8 +228,8 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
                     href={`/invoices`}
                     className="flex items-center gap-2 bg-green-500/20 border border-green-500/50 text-green-400 hover:bg-green-500/30 px-4 py-2 rounded-md font-bold transition-colors"
                   >
-                    <FileCheck className="h-4 w-4" />
-                    Voir la facture ({quote.invoice.number})
+                    <FileCheck className="h-4 w-4" /> Voir la facture (
+                    {quote.invoice.number})
                   </Link>
                 ) : (
                   <button
@@ -226,7 +245,6 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
                     {isPending ? "Conversion..." : "Convertir en Facture"}
                   </button>
                 ))}
-
               <PdfDownloadButton id={quote.id} type="quote" />
               <SendDocumentButton id={quote.id} type="quote" />
 
@@ -266,6 +284,93 @@ export function QuoteModal({ quote }: { quote: QuoteWithRelations }) {
                 </AlertDialog>
               )}
             </div>
+          </div>
+
+          {/* SECTION DEPENSES (Intégrée) */}
+          <div className="bg-black/20 border border-white/5 rounded-xl p-4 md:p-6 mt-6">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
+              <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                <Wallet className="h-5 w-5 text-brand-accent" />
+                Coûts & Rentabilité
+              </h3>
+
+              {isAccepted ? (
+                <div className="flex items-center gap-2 px-3 py-1.5 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-md font-medium text-xs">
+                  <Lock className="h-3 w-3" /> Dépenses verrouillées
+                </div>
+              ) : (
+                <AddExpenseButton quoteId={quote.id} variant="outline" />
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+              <div className="bg-white/5 border border-white/5 p-3 rounded-lg">
+                <p className="text-xs text-text-muted mb-1">
+                  Total des dépenses
+                </p>
+                <p className="text-lg font-bold text-red-400">
+                  -{totalExpenses.toFixed(2)} €
+                </p>
+              </div>
+              <div
+                className={`p-3 rounded-lg border ${isProfitable ? "bg-green-500/10 border-green-500/20" : "bg-red-500/10 border-red-500/20"}`}
+              >
+                <p
+                  className={`text-xs mb-1 ${isProfitable ? "text-green-400/80" : "text-red-400/80"}`}
+                >
+                  Bénéfice net
+                </p>
+                <div className="flex items-center gap-2">
+                  <p
+                    className={`text-lg font-bold ${isProfitable ? "text-green-400" : "text-red-400"}`}
+                  >
+                    {netProfit.toFixed(2)} €
+                  </p>
+                  {isProfitable ? (
+                    <TrendingUp className="h-4 w-4 text-green-400" />
+                  ) : (
+                    <AlertCircle className="h-4 w-4 text-red-400" />
+                  )}
+                </div>
+              </div>
+              <div className="bg-white/5 border border-white/5 p-3 rounded-lg">
+                <p className="text-xs text-text-muted mb-1">Marge</p>
+                <p className="text-lg font-bold text-white">
+                  {quote.totalTTC > 0
+                    ? ((netProfit / quote.totalTTC) * 100).toFixed(1)
+                    : 0}
+                  %
+                </p>
+              </div>
+            </div>
+
+            {quote.expenses.length > 0 ? (
+              <div className="space-y-2">
+                {quote.expenses.map((exp) => (
+                  <div
+                    key={exp.id}
+                    className="flex justify-between items-center p-2 bg-white/5 rounded-md border border-white/5 text-sm"
+                  >
+                    <div>
+                      <p className="text-white font-medium">
+                        {exp.description}
+                      </p>
+                      <p className="text-[10px] text-text-muted">
+                        {new Date(exp.date).toLocaleDateString("fr-FR")} •{" "}
+                        {exp.categorie}
+                      </p>
+                    </div>
+                    <p className="font-mono text-red-400">
+                      -{exp.montant.toFixed(2)} €
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-text-muted italic text-center py-2 bg-white/5 rounded-md">
+                Aucune dépense enregistrée. Marge de 100%.
+              </p>
+            )}
           </div>
         </div>
       </DialogContent>
