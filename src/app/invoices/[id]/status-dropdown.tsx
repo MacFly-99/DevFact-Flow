@@ -24,7 +24,6 @@ export function InvoiceStatusDropdown({
   const [open, setOpen] = useState(false);
 
   const isLocked = currentStatus === "PAID";
-
   const statuses: InvoiceStatus[] = ["DRAFT", "SENT", "PAID", "OVERDUE"];
 
   const getStatusColor = (status: InvoiceStatus) => {
@@ -49,7 +48,7 @@ export function InvoiceStatusDropdown({
       case "SENT":
         return "Envoyée";
       default:
-        return "Draft";
+        return "Brouillon";
     }
   };
 
@@ -67,7 +66,7 @@ export function InvoiceStatusDropdown({
           description:
             error instanceof Error
               ? error.message
-              : "Impossible de mettre à jour le statut.",
+              : "Impossible de mettre à jour.",
         });
       }
     });
@@ -77,7 +76,7 @@ export function InvoiceStatusDropdown({
     return (
       <div
         className={cn(
-          "inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-bold tracking-wider uppercase border",
+          "inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-bold tracking-wider uppercase border mt-1 md:mt-0",
           getStatusColor(currentStatus),
         )}
       >
@@ -93,7 +92,7 @@ export function InvoiceStatusDropdown({
           <button
             disabled={isPending}
             className={cn(
-              "inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-bold tracking-wider uppercase border transition-all cursor-pointer hover:opacity-80",
+              "inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-bold tracking-wider uppercase border transition-all cursor-pointer hover:opacity-80 mt-1 md:mt-0",
               getStatusColor(currentStatus),
               isPending && "opacity-50 cursor-wait",
             )}
@@ -103,7 +102,6 @@ export function InvoiceStatusDropdown({
         {getStatusLabel(currentStatus)}
         <ChevronDown className="h-4 w-4" />
       </DropdownMenuTrigger>
-
       <DropdownMenuContent
         align="end"
         className="bg-[#151c2e] border-white/10 text-text-main shadow-xl w-40"
