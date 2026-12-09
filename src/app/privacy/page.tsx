@@ -32,7 +32,7 @@ export default function PrivacyPage() {
           <p>
             Le responsable du traitement des données est DevFact Flow. Pour
             toute question relative à vos données, vous pouvez nous contacter à
-            : <strong>admin@devfact-flow.com</strong>.
+            : <strong>contact.matteo.devweb@gmail.com</strong>.
           </p>
         </section>
 
@@ -43,12 +43,8 @@ export default function PrivacyPage() {
           <p>Nous collectons les catégories de données suivantes :</p>
           <ul className="list-disc pl-5 mt-2 space-y-1">
             <li>
-              <strong>Données d&apos;identification :</strong> Nom, prénom,
-              adresse email.
-            </li>
-            <li>
-              <strong>Données professionnelles :</strong> Nom de
-              l&apos;entreprise, adresse, numéro SIRET, numéro de TVA.
+              <strong>Données d&apos;identification :</strong>Nom, prénom,
+              adresse email
             </li>
             <li>
               <strong>Données de facturation :</strong> Devis, factures,
@@ -110,7 +106,7 @@ export default function PrivacyPage() {
           </ul>
           <p className="mt-2">
             Pour exercer ces droits, contactez-nous à{" "}
-            <strong>admin@devfact-flow.com</strong>.
+            <strong>contact.matteo.devweb@gmail.com</strong>.
           </p>
         </section>
 

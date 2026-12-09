@@ -52,7 +52,7 @@ export function Footer() {
             Licences Tierces
           </Link>
           <a
-            href="mailto:admin@devfact-flow.com"
+            href="mailto:contact.matteo.devweb@gmail.com.com"
             className="hover:text-brand-accent transition-colors"
           >
             Support

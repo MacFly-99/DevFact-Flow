@@ -28,8 +28,8 @@ export default function LicensePage() {
           <p>
             DevFact Flow est un logiciel propriétaire. Le code source,
             l&apos;architecture, le design et l&apos;ensemble des composants de
-            l&apos;application sont la propriété exclusive de [Ton Nom / Ta
-            Société].
+            l&apos;application sont la propriété exclusive de Matteo
+            (MacFly-99).
           </p>
           <p className="mt-2">
             Toute utilisation, copie, modification, distribution ou revente du

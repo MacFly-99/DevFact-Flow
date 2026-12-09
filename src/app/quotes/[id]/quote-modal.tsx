@@ -15,9 +15,9 @@ import {
 } from "lucide-react";
 import { deleteQuote, convertToInvoice } from "../actions";
 import { StatusDropdown } from "./status-dropdown";
-import { PdfDownloadButton } from "@/components/pdf-download-button";
-import { SendDocumentButton } from "@/components/send-document-button";
-import { AddExpenseButton } from "@/components/add-expense-button";
+import { PdfDownloadButton } from "@/components/documents/pdf-download-button";
+import { SendDocumentButton } from "@/components/documents/send-document-button";
+import { AddExpenseButton } from "@/components/expenses/add-expense-button";
 import { QuoteStatus, Expense } from "@/lib/generated/prisma/client";
 import { toast } from "sonner";
 import {

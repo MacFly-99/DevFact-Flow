@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { FileText, Trash2 } from "lucide-react";
 import { deleteInvoice } from "../actions";
 import { InvoiceStatusDropdown } from "./status-dropdown";
-import { PdfDownloadButton } from "@/components/pdf-download-button";
-import { SendDocumentButton } from "@/components/send-document-button";
+import { PdfDownloadButton } from "@/components/documents/pdf-download-button";
+import { SendDocumentButton } from "@/components/documents/send-document-button";
 import { InvoiceStatus } from "@/lib/generated/prisma/client";
 import { toast } from "sonner";
 import {
