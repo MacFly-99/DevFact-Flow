@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // On ne révèle pas la techno utilisée
+  poweredByHeader: false,
   // Optimisation des imports lourds
   experimental: {
     optimizePackageImports: ["lucide-react", "recharts", "@base-ui/react"],
@@ -30,12 +32,10 @@ const nextConfig: NextConfig = {
             key: "Strict-Transport-Security",
             value: "max-age=31536000; includeSubDomains",
           },
+          // allow-popups : évite de casser d'éventuelles connexions OAuth en popup
           {
-            key: "Content-Security-Policy",
-            value:
-              process.env.NODE_ENV === "development"
-                ? `default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' http://localhost:3000;`
-                : `default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self';`,
+            key: "Cross-Origin-Opener-Policy",
+            value: "same-origin-allow-popups",
           },
         ],
       },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -51,9 +52,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  // Force le rendu dynamique : nécessaire pour que Next.js applique
+  // le nonce de la CSP (généré dans proxy.ts) à ses scripts à chaque requête.
+  await connection();
+
   return (
     <html lang="fr" className={cn("font-sans", inter.variable, "dark")}>
       <body className="antialiased">

@@ -15,7 +15,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   DropdownMenuGroup,
-} from "@/components/ui/dropdown-menu"; // <-- Corrigé
+} from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export function Header() {
@@ -96,7 +96,10 @@ export function Header() {
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
-                  <button className="flex items-center gap-3 focus:outline-none cursor-pointer hover:opacity-80 transition-opacity" />
+                  <button
+                    aria-label="Menu utilisateur"
+                    className="flex items-center gap-3 focus:outline-none cursor-pointer hover:opacity-80 transition-opacity"
+                  />
                 }
               >
                 <div className="text-right hidden md:block max-w-37.5">
@@ -170,7 +173,10 @@ export function Header() {
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger
                 render={
-                  <button className="p-2 text-text-muted hover:text-white transition-colors cursor-pointer" />
+                  <button
+                    aria-label="Ouvrir le menu"
+                    className="p-2 text-text-muted hover:text-white transition-colors cursor-pointer"
+                  />
                 }
               >
                 <Menu className="h-6 w-6" />
