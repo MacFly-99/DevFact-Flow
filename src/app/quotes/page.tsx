@@ -19,9 +19,12 @@ export default async function QuotesPage() {
   const quotes = await prisma.quote.findMany({
     where: { userId: session.user.id },
     include: {
-      client: { select: { name: true, companyName: true, email: true } },
+      client: {
+        select: { name: true, companyName: true, email: true, phone: true },
+      },
       items: true,
-      invoice: { select: { id: true, number: true } }, // <-- On inclut la facture pour la modale
+      invoice: { select: { id: true, number: true } },
+      expenses: true, // <-- AJOUT CRUCIAL ICI
     },
     orderBy: { createdAt: "desc" },
   });
