@@ -30,13 +30,10 @@ export default function LegalPage() {
             Le site <strong>DevFact Flow</strong> est édité par :
           </p>
           <ul className="list-disc pl-5 mt-2 space-y-1">
-            <li>Nom / Raison sociale : [Ton Nom ou Ta Société]</li>
-            <li>Statut juridique : [Auto-entrepreneur / SASU / SAS]</li>
-            <li>Siège social : [Ton Adresse]</li>
-            <li>SIRET : [Ton Numéro SIRET]</li>
-            <li>Numéro de TVA Intracommunautaire : [Ton Numéro de TVA]</li>
-            <li>Directeur de la publication : [Ton Nom]</li>
-            <li>Contact Email : admin@devfact-flow.com</li>
+            <li>Nom : Matteo Ventura</li>
+            <li>Siège social : France</li>
+            <li>Directeur de la publication : MacFly-99</li>
+            <li>Contact Email : contact.matteo.devweb@gmal.com</li>
           </ul>
         </section>
 

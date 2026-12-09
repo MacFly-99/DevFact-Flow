@@ -3,8 +3,8 @@ import { Wallet, TrendingDown, Receipt, Activity } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { AddExpenseButton } from "@/components/add-expense-button";
-import { ExpensesChart } from "@/components/expenses-chart-wrapper";
+import { AddExpenseButton } from "@/components/expenses/add-expense-button";
+import { ExpensesChart } from "@/components/charts/expenses-chart-wrapper";
 import { ExpenseModal } from "./[id]/expense-modal";
 import { Metadata } from "next";
 

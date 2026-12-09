@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { RevenueChart } from "@/components/revenue-chart-wrapper";
+import { RevenueChart } from "@/components/charts/revenue-chart-wrapper";
 import { QuoteStatus } from "@/lib/generated/prisma/client";
 import { Metadata } from "next";
 
