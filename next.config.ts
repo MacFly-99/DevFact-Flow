@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
             key: "Cross-Origin-Opener-Policy",
             value: "same-origin-allow-popups",
           },
+          // ⚠️ La Content-Security-Policy n'est PLUS ici :
+          // elle est générée avec un nonce par requête dans proxy.ts
         ],
       },
     ];
